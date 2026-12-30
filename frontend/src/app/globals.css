@@ -1,0 +1,240 @@
+/* Hallmark · v2.0.0 · genre: editorial · scope: app · built: ResolvOS · redesign: polish · brand: design.md */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: E, dark-mode hex literals outside :root and missing overflow-x: clip; lifted dark tokens into :root and enforced token-only states */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens from design.md ─────────────────────────────────────────── */
+
+:root {
+  /* surfaces */
+  --bg:            #F5F0E8;
+  --surface:       #FBF8F3;
+  --surface-2:     #EFE8DC;
+  --sidebar:       #EFE8DC;
+  --border:        #E3D9CA;
+  --border-strong: #CFC2AF;
+
+  /* text */
+  --text:          #2B211B;
+  --text-muted:    #7A6A5C;
+  --text-faint:    #A39482;
+
+  /* brand / accent (brown) */
+  --accent:        #8B5E3C;
+  --accent-hover:  #744C2F;
+  --accent-soft:   #EADBC8;
+  --on-accent:     #FBF8F3;
+
+  /* status */
+  --success:       #5B7F4F;  --success-soft: #E3EBDD;
+  --warning:       #B7791F;  --warning-soft: #F3E6CC;
+  --danger:        #A94438;  --danger-soft:  #F1DAD6;
+
+  /* pipeline layer badges */
+  --layer-ai:                 #5C6F82;  --layer-ai-soft:            #DFE5EB;
+  --layer-deterministic:      #6B6258;  --layer-deterministic-soft: #E4DED5;
+  --layer-human:              #B7791F;  --layer-human-soft:         #F3E6CC;
+  --layer-transaction:        #5B7F4F;  --layer-transaction-soft:   #E3EBDD;
+
+  --focus-ring: #8B5E3C;
+
+  /* dark theme token palette */
+  --dark-bg:            #1C1713;
+  --dark-surface:       #25201A;
+  --dark-surface-2:     #2F2820;
+  --dark-sidebar:       #211C16;
+  --dark-border:        #3A3128;
+  --dark-border-strong: #4A3F33;
+  --dark-text:          #F1E9DD;
+  --dark-text-muted:    #B3A593;
+  --dark-text-faint:    #85786A;
+  --dark-accent:        #C9936A;
+  --dark-accent-hover:  #D8A57D;
+  --dark-accent-soft:   #3A2E23;
+  --dark-on-accent:     #1C1713;
+  --dark-success:       #8DB07F;  --dark-success-soft: #26301F;
+  --dark-warning:       #D9A74E;  --dark-warning-soft: #352A15;
+  --dark-danger:        #D4786D;  --dark-danger-soft:  #3A211E;
+  --dark-layer-ai:            #8FA3B8;  --dark-layer-ai-soft:            #222B34;
+  --dark-layer-deterministic: #A59B8F;  --dark-layer-deterministic-soft: #2D2923;
+  --dark-layer-human:         #D9A74E;  --dark-layer-human-soft:         #352A15;
+  --dark-layer-transaction:   #8DB07F;  --dark-layer-transaction-soft:   #26301F;
+
+  /* typography */
+  --font-sans:  ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono:  ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.dark {
+  --bg:            var(--dark-bg);
+  --surface:       var(--dark-surface);
+  --surface-2:     var(--dark-surface-2);
+  --sidebar:       var(--dark-sidebar);
+  --border:        var(--dark-border);
+  --border-strong: var(--dark-border-strong);
+
+  --text:          var(--dark-text);
+  --text-muted:    var(--dark-text-muted);
+  --text-faint:    var(--dark-text-faint);
+
+  --accent:        var(--dark-accent);
+  --accent-hover:  var(--dark-accent-hover);
+  --accent-soft:   var(--dark-accent-soft);
+  --on-accent:     var(--dark-on-accent);
+
+  --success: var(--dark-success);  --success-soft: var(--dark-success-soft);
+  --warning: var(--dark-warning);  --warning-soft: var(--dark-warning-soft);
+  --danger:  var(--dark-danger);   --danger-soft:  var(--dark-danger-soft);
+
+  --layer-ai:                 var(--dark-layer-ai);            --layer-ai-soft:            var(--dark-layer-ai-soft);
+  --layer-deterministic:      var(--dark-layer-deterministic); --layer-deterministic-soft: var(--dark-layer-deterministic-soft);
+  --layer-human:              var(--dark-layer-human);         --layer-human-soft:         var(--dark-layer-human-soft);
+  --layer-transaction:        var(--dark-layer-transaction);   --layer-transaction-soft:   var(--dark-layer-transaction-soft);
+}
+
+/* ─── Base styles ───────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* ─── Interactive states & focus ring ─────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button:active:not(:disabled),
+[role="button"]:active:not([aria-disabled="true"]) {
+  transform: scale(0.98);
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ─── Typography scale ──────────────────────────────────────────────────────── */
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 38px;
+  font-weight: 500;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+  margin: 0;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 500;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+  margin: 0;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* ─── Running node pulse animation ─────────────────────────────────────────── */
+
+@keyframes node-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+
+.node-running {
+  animation: node-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-running {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Utility: tabular numbers for financial data ───────────────────────────── */
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Domain cards responsive grid (PRD section 6.1) ────────────────────────── */
+
+.domain-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1024px) {
+  .domain-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .domain-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
