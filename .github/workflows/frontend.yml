@@ -1,4 +1,4 @@
-name: CI
+name: Frontend
 
 # Security model:
 # - `pull_request` (never `pull_request_target`): PRs from forks run with a read-only
@@ -8,7 +8,14 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend.yml'
   pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -19,6 +26,10 @@ concurrency:
 
 env:
   NEXT_TELEMETRY_DISABLED: '1'
+
+defaults:
+  run:
+    working-directory: frontend
 
 jobs:
   verify:
@@ -36,6 +47,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies (lockfile)
         run: npm ci
@@ -64,6 +76,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies (lockfile)
         run: npm ci
@@ -83,8 +96,8 @@ jobs:
         with:
           name: playwright-report
           path: |
-            playwright-report/
-            test-results/
+            frontend/playwright-report/
+            frontend/test-results/
           retention-days: 14
 
   dependency-audit:

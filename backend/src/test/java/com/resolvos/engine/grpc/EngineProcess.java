@@ -14,7 +14,7 @@ import java.util.stream.Stream;
 
 /**
  * The real Python engine in its own process, with its deterministic mock model.
- * Needs RESOLVOS_ENGINE_PYTHON: the Python of a ResolveOS-engine virtual environment.
+ * Needs RESOLVOS_ENGINE_PYTHON: the Python of an engine/ virtual environment.
  */
 class EngineProcess implements AutoCloseable {
 

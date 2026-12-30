@@ -121,7 +121,7 @@ class FrontendContractIntegrationTest extends AbstractIntegrationTest {
         CaseDetailResponse caseDetail = createResp.getBody();
         assertThat(caseDetail).isNotNull();
 
-        // Validate all required frontend fields per ResolveOS/src/lib/schemas/index.ts (CaseRecord)
+        // Validate all required frontend fields per frontend/src/lib/schemas/index.ts (CaseRecord)
         assertThat(caseDetail.id()).isNotNull();
         assertThat(caseDetail.caseId()).isNotNull();
         assertThat(caseDetail.caseNumber()).isNotBlank();

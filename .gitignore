@@ -1,0 +1,12 @@
+# Each service folder has its own .gitignore; these rules cover the whole repository.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.agents/
+.coverage

@@ -7,7 +7,7 @@ Python **LangGraph** orchestration engine for ResolvOS. It executes the 8-stage 
 ## Trust & Safety Model
 
 - **Python LangGraph (`resolvos-engine`)**: Workflow orchestration, structured LLM inference (`INTAKE`, `DECISION`, `RISK`), durable HITL pause/resume (`interrupt()` / `Command(resume=...)`). Never connects directly to ResolvOS PostgreSQL financial tables.
-- **Spring Boot (`ResolveOS-be`)**: Sole authority for authentication, PostgreSQL Row-Level Security (RLS), case/transaction validation, `pgvector` policy retrieval, deterministic 7-rule `PolicyEnforcementPoint`, idempotent `RefundService`, and append-only `audit_logs`.
+- **Spring Boot (`backend`)**: Sole authority for authentication, PostgreSQL Row-Level Security (RLS), case/transaction validation, `pgvector` policy retrieval, deterministic 7-rule `PolicyEnforcementPoint`, idempotent `RefundService`, and append-only `audit_logs`.
 
 ### Guarantees
 
@@ -25,18 +25,18 @@ Python **LangGraph** orchestration engine for ResolvOS. It executes the 8-stage 
 
 - Python `3.12+`
 - [`uv`](https://docs.astral.sh/uv/) (`0.13+`)
-- Running PostgreSQL 16 + `pgvector` and `ResolveOS-be` with `--spring.profiles.active=dev,grpc,demo` (for full gRPC mode)
+- Running PostgreSQL 16 + `pgvector` and `backend` with `--spring.profiles.active=dev,grpc,demo` (for full gRPC mode)
 
 ---
 
 ## Setup & Stub Generation
 
 ```powershell
-cd ResolveOS-engine
+cd engine
 uv venv --python 3.12
 uv pip install -e ".[dev]"
 
-# Regenerate Python protobuf/gRPC stubs from ../ResolveOS-be/proto
+# Regenerate Python protobuf/gRPC stubs from ../backend/proto
 uv run python scripts/gen_protos.py
 ```
 
@@ -75,25 +75,25 @@ Copy `.env.example` to `.env`:
 
 ## Running Locally
 
-1. Start PostgreSQL (`ResolveOS-be/docker-compose.yml`):
+1. Start PostgreSQL (`backend/docker-compose.yml`):
    ```powershell
-   cd ResolveOS-be
+   cd backend
    docker compose up -d postgres
    ```
 2. Start the Python LangGraph engine:
    ```powershell
-   cd ResolveOS-engine
+   cd engine
    uv run resolvos-engine
    ```
-3. Start Spring Boot with the `grpc` profile (load `ResolveOS-be/.env` first):
+3. Start Spring Boot with the `grpc` profile (load `backend/.env` first):
    ```powershell
-   cd ResolveOS-be
+   cd backend
    mvn spring-boot:run "-Dspring-boot.run.profiles=dev,grpc,demo"
    ```
    *(To run without the Python engine, omit `grpc` and use `-Dspring-boot.run.profiles=dev,sim,demo`.)*
-4. Start Next.js (`ResolveOS`):
+4. Start Next.js (`frontend`):
    ```powershell
-   cd ResolveOS
+   cd frontend
    npm run dev
    ```
    Open `http://localhost:3000/settings` and switch mode to **Live**.
@@ -114,6 +114,6 @@ docker run --env-file .env -e GRPC_HOST=0.0.0.0 -v resolvos-checkpoints:/app/.da
 ## Running Tests
 
 ```powershell
-cd ResolveOS-engine
+cd engine
 uv run pytest -v
 ```

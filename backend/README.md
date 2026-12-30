@@ -53,7 +53,7 @@ ResolvOS is an enterprise-grade autonomous dispute and case resolution platform 
 | **Runtime & Language** | Java 21 LTS (Adoptium OpenJDK) |
 | **Framework** | Spring Boot 4.1.1 (Web, Security, Data JPA, WebSocket, Spring gRPC 1.1) |
 | **Database** | PostgreSQL 16 with `pgvector` (`pgvector/pgvector:pg16`) |
-| **Database Migration** | Flyway 12 (V1 through V8 migrations) |
+| **Database Migration** | Flyway 12 (V1 through V9 migrations) |
 | **Security & Auth** | Spring Security with stateless JWT (HMAC-SHA256) |
 | **Inter-Service Protocol**| gRPC & Protocol Buffers (`proto3`) |
 | **Realtime** | Native Spring TextWebSocketHandler with ConcurrentMap session routing |
@@ -69,7 +69,7 @@ ResolvOS is an enterprise-grade autonomous dispute and case resolution platform 
 - **Docker Desktop** running (WSL2 backend on Windows).
 
 ### 1. Launch Database via Docker Compose
-From the repository root or `backend/`:
+From `backend/` (copy `.env.example` to `.env` first):
 ```bash
 docker compose up -d postgres
 ```
@@ -108,7 +108,7 @@ Run all tests (Docker must be running):
 mvn clean verify
 ```
 
-CI runs the same command on every push and pull request (`.github/workflows/ci.yml`).
+CI runs the same command on every push and pull request (`.github/workflows/backend.yml` in the repository root).
 
 ### Key Integration Tests:
 - `ProfileBootIntegrationTest`: Boots the full application under `dev`, `sim`, `demo`, `grpc` and `demo,grpc`, and asserts which engine path (simulated vs live gRPC) is wired.

@@ -1,4 +1,4 @@
-"""Generate Python protobuf and gRPC stubs from ResolveOS-be/proto."""
+"""Generate Python protobuf and gRPC stubs from backend/proto."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from grpc_tools import protoc
 
 def main() -> int:
     engine_root = pathlib.Path(__file__).resolve().parent.parent
-    proto_root = engine_root.parent / "ResolveOS-be" / "proto"
+    proto_root = engine_root.parent / "backend" / "proto"
     out_dir = engine_root / "src" / "resolvos_engine" / "proto"
     out_dir.mkdir(parents=True, exist_ok=True)
 

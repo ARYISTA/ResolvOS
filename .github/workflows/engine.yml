@@ -1,4 +1,4 @@
-name: CI
+name: Engine
 
 # Security model:
 # - `pull_request` (never `pull_request_target`): PRs from forks run with a read-only
@@ -9,7 +9,18 @@ name: CI
 on:
   push:
     branches: [main]
+    paths:
+      - 'engine/**'
+      - 'backend/proto/**'
+      - 'backend/src/main/proto/**'
+      - '.github/workflows/engine.yml'
   pull_request:
+    paths:
+      - 'engine/**'
+      - 'backend/proto/**'
+      - 'backend/src/main/proto/**'
+      - '.github/workflows/engine.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,6 +28,10 @@ permissions:
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: engine
 
 jobs:
   test:
@@ -36,6 +51,7 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
+          cache-dependency-glob: engine/uv.lock
 
       - name: Install locked dependencies
         run: uv sync --frozen --extra dev
